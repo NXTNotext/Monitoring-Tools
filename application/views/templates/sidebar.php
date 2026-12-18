@@ -1,17 +1,44 @@
-<?php $role = $this->session->userdata('role'); ?>
+<?php
+$role = $this->session->userdata('role');
+$current_uri = $this->uri->segment(1);
+$user_role_lower = strtolower($role ?? 'toolkeeper');
+
+// Konfigurasi icon, warna & badge berbeda untuk tiap role user
+$role_styles = [
+    'toolkeeper' => ['icon' => 'feather icon-tool',       'bg' => '#1e3a5f', 'color' => '#facc15', 'badge' => 'role-toolkeeper', 'label' => 'Toolkeeper'],
+    'leader'     => ['icon' => 'feather icon-briefcase',  'bg' => '#fef08a', 'color' => '#854d0e', 'badge' => 'role-leader',     'label' => 'Leader'],
+    'mechanic'   => ['icon' => 'feather icon-settings',   'bg' => '#fee2e2', 'color' => '#b91c1c', 'badge' => 'role-mechanic',   'label' => 'Mechanic'],
+    'admin'      => ['icon' => 'feather icon-shield',     'bg' => '#dcfce7', 'color' => '#15803d', 'badge' => 'role-admin',      'label' => 'Admin'],
+    'master'     => ['icon' => 'feather icon-award',      'bg' => '#fef3c7', 'color' => '#b45309', 'badge' => 'role-leader',     'label' => 'Master Admin'],
+    'supervisor' => ['icon' => 'feather icon-check-circle','bg' => '#e0e7ff', 'color' => '#1d4ed8', 'badge' => 'role-supervisor', 'label' => 'Supervisor'],
+];
+
+$matched_key = 'toolkeeper';
+foreach ($role_styles as $key => $cfg) {
+    if (strpos($user_role_lower, $key) !== false) {
+        $matched_key = $key;
+        break;
+    }
+}
+$avatar_cfg = $role_styles[$matched_key];
+?>
     <nav class="pcoded-navbar menu-light">
         <div class="navbar-wrapper">
             <div class="navbar-content scroll-div">
 
                 <div class="">
-                    <div class="main-menu-header">
-                        <img src="<?= base_url('assets/dist/img/user.png') ?>" 
-                            onerror="this.onerror=null; this.src='<?= base_url('assets/dist/img/user.png') ?>';" 
-                            class="img-radius" 
-                            alt="User-Profile" 
-                            style="width: 60px; height: 60px; object-fit: cover; background-color: #fff;">
-                        <div class="user-details">
+                    <div class="main-menu-header ut-user-profile-box">
+                        <div class="ut-avatar-wrapper">
+                            <div class="ut-avatar-circle" style="background-color: <?= $avatar_cfg['bg'] ?>; color: <?= $avatar_cfg['color'] ?>;">
+                                <i class="<?= $avatar_cfg['icon'] ?>"></i>
+                            </div>
+                            <img src="<?= base_url('assets/dist/img/logo-ut-baru.png') ?>" class="ut-avatar-ut-pin" alt="UT" style="object-fit: cover; object-position: left center;">
+                        </div>
+                        <div class="user-details mt-1">
                             <div id="more-details"><?= strtoupper($this->session->userdata('name')) ?> <i class="fa fa-caret-down"></i></div>
+                            <div class="mt-1">
+                                <span class="role-badge-pill <?= $avatar_cfg['badge'] ?>"><?= $avatar_cfg['label'] ?></span>
+                            </div>
                         </div>
                     </div>
                     <div class="collapse" id="nav-user-link">
@@ -25,34 +52,45 @@
                     <li class="nav-item pcoded-menu-caption">
                         <label>Navigation</label>
                     </li>
-                    <li class="nav-item <?= $this->uri->segment(1) == 'dashboard' ? 'active' : '' ?>">
+                    <li class="nav-item <?= $current_uri == 'dashboard' ? 'active' : '' ?>">
                         <a href="<?= site_url('dashboard') ?>" class="nav-link "><span class="pcoded-micon"><i class="feather icon-home"></i></span><span class="pcoded-mtext">Dashboard</span></a>
                     </li>
 
                     <?php if($role == 'leader' || $role == 'master' || $role == 'admin' || $role == 'supervisor' || $role == 'spv'): ?>
-                    <li class="nav-item <?= $this->uri->segment(1) == 'Request_tools' ? 'active' : '' ?>">
+                    <li class="nav-item <?= strtolower($current_uri) == 'request_tools' ? 'active' : '' ?>">
                         <a href="<?= site_url('request_tools') ?>" class="nav-link "><span class="pcoded-micon"><i class="feather icon-edit"></i></span><span class="pcoded-mtext">Request Tools</span></a>
                     </li>
                     <?php endif; ?>
 
                     <?php if($role == 'master' || $role == 'admin' || $role == 'supervisor' || $role == 'spv'): ?>
-                    <li class="nav-item <?= $this->uri->segment(1) == 'stock_tools' ? 'active' : '' ?>">
+                    <li class="nav-item <?= $current_uri == 'stock_tools' ? 'active' : '' ?>">
                         <a href="<?= site_url('stock_tools') ?>" class="nav-link "><span class="pcoded-micon"><i class="feather icon-box"></i></span><span class="pcoded-mtext">Stock Tools</span></a>
                     </li>
-                    <li class="nav-item <?= $this->uri->segment(1) == 'bakk' ? 'active' : '' ?>">
+                    <li class="nav-item <?= $current_uri == 'bakk' ? 'active' : '' ?>">
                         <a href="<?= site_url('bakk') ?>" class="nav-link "><span class="pcoded-micon"><i class="feather icon-file-text"></i></span><span class="pcoded-mtext">BAKK Tools</span></a>
                     </li>
                     <?php endif; ?>
 
-                    <li class="nav-item <?= $this->uri->segment(1) == 'history' ? 'active' : '' ?>">
+                    <li class="nav-item <?= $current_uri == 'history' ? 'active' : '' ?>">
                         <a href="<?= site_url('history') ?>" class="nav-link "><span class="pcoded-micon"><i class="feather icon-clock"></i></span><span class="pcoded-mtext">History</span></a>
+                    </li>
+
+                    <!-- BAB BARU: ANALYSIS & INSIGHTS -->
+                    <li class="nav-item pcoded-menu-caption mt-2">
+                        <label>Analysis &amp; Insights <span class="badge-bab-baru">Bab Baru</span></label>
+                    </li>
+                    <li class="nav-item <?= $current_uri == 'data_analysis' ? 'active' : '' ?>">
+                        <a href="<?= site_url('data_analysis') ?>" class="nav-link "><span class="pcoded-micon"><i class="feather icon-bar-chart-2"></i></span><span class="pcoded-mtext">Data Analysis</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="<?= site_url('data_analysis#rekomendasi-pengadaan') ?>" class="nav-link "><span class="pcoded-micon"><i class="feather icon-trending-up"></i></span><span class="pcoded-mtext">Procurement Recs</span></a>
                     </li>
 
                     <?php if($role == 'master'): ?>
                     <li class="nav-item pcoded-menu-caption">
                         <label>Administration</label>
                     </li>
-                    <li class="nav-item <?= $this->uri->segment(1) == 'user_management' ? 'active' : '' ?>">
+                    <li class="nav-item <?= $current_uri == 'user_management' ? 'active' : '' ?>">
                         <a href="<?= site_url('user_management') ?>" class="nav-link "><span class="pcoded-micon"><i class="feather icon-users"></i></span><span class="pcoded-mtext">User Management</span></a>
                     </li>
                     <?php endif; ?>
@@ -60,7 +98,7 @@
                     <li class="nav-item pcoded-menu-caption">
                         <label>Help & Info</label>
                     </li>
-                    <li class="nav-item <?= $this->uri->segment(1) == 'about' ? 'active' : '' ?>">
+                    <li class="nav-item <?= $current_uri == 'about' ? 'active' : '' ?>">
                         <a href="<?= base_url('about') ?>" class="nav-link "><span class="pcoded-micon"><i class="feather icon-info"></i></span><span class="pcoded-mtext">About</span></a>
                     </li>
                     <li class="nav-item">
@@ -80,9 +118,17 @@
             </a>
 
             <a href="#!" class="mob-toggler">
-            <i class="feather icon-more-vertical"></i>
-        </a>
-    </div>
+                <i class="feather icon-more-vertical"></i>
+            </a>
+        </div>
+
+        <!-- Logo United Tractors di Top Navbar -->
+        <div class="d-none d-md-flex align-items-center ml-3">
+            <span class="ut-navbar-logo-wrap">
+                <img src="<?= base_url('assets/dist/img/logo-ut-baru.png') ?>" alt="United Tractors - Member of Astra">
+            </span>
+        </div>
+
         <div class="collapse navbar-collapse">
         <ul class="navbar-nav ml-auto">
             

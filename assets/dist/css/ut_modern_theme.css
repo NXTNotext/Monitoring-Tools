@@ -1,0 +1,289 @@
+/* ==========================================================================
+   UNITED TRACTORS - MODERN INDUSTRIAL UI & DATA ANALYSIS THEME
+   ========================================================================== */
+
+:root {
+    --ut-navy: #0f2537;
+    --ut-navy-dark: #091724;
+    --ut-navy-light: #1a3a54;
+    --ut-yellow: #facc15;
+    --ut-yellow-dark: #eab308;
+    --ut-yellow-soft: #fef9c3;
+    --ut-sidebar-bg: #1e2530;
+    --ut-sidebar-hover: #283140;
+    --ut-bg-body: #f1f5f9;
+    --ut-card-bg: #ffffff;
+    --ut-text-main: #1e293b;
+    --ut-text-muted: #64748b;
+    --ut-border: #e2e8f0;
+    --ut-success: #16a34a;
+    --ut-danger: #dc2626;
+    --ut-info: #2563eb;
+}
+
+body {
+    background-color: var(--ut-bg-body) !important;
+    color: var(--ut-text-main);
+    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* --- TOP NAVBAR / HEADER --- */
+.pcoded-header,
+.main-header.navbar {
+    background: linear-gradient(90deg, var(--ut-navy-dark) 0%, var(--ut-navy) 100%) !important;
+    border-bottom: 2px solid var(--ut-yellow) !important;
+    box-shadow: 0 2px 10px rgba(15, 37, 55, 0.25);
+    min-height: 58px;
+}
+
+.pcoded-header .m-header,
+.brand-link {
+    background-color: #161c24 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.ut-header-brand {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 6px;
+}
+
+.ut-header-brand img {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* --- PAGE HERO BANNER (REPLACES BRIGHT BLUE HEADER) --- */
+.page-header,
+.ut-page-hero {
+    background: linear-gradient(135deg, var(--ut-navy-dark) 0%, var(--ut-navy) 60%, var(--ut-navy-light) 100%) !important;
+    color: #ffffff !important;
+    border-radius: 0 0 14px 14px;
+    padding: 22px 28px 54px 28px !important;
+    margin-bottom: -34px !important;
+    box-shadow: 0 4px 15px rgba(15, 37, 55, 0.15);
+}
+
+.page-header h5,
+.page-header-title h5,
+.ut-page-hero h4,
+.ut-page-hero h5 {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 1.35rem;
+    letter-spacing: 0.2px;
+}
+
+.page-header .breadcrumb,
+.ut-page-hero .breadcrumb {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 4px 0 0 0 !important;
+}
+
+.page-header .breadcrumb-item,
+.page-header .breadcrumb-item a,
+.ut-page-hero .breadcrumb-item,
+.ut-page-hero .breadcrumb-item a {
+    color: #cbd5e1 !important;
+    font-size: 0.85rem;
+}
+
+.page-header .breadcrumb-item + .breadcrumb-item::before,
+.ut-page-hero .breadcrumb-item + .breadcrumb-item::before {
+    color: var(--ut-yellow) !important;
+}
+
+/* --- SIDEBAR DARK CHARCOAL & UT GOLD --- */
+.pcoded-navbar,
+.main-sidebar {
+    background-color: var(--ut-sidebar-bg) !important;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.18) !important;
+}
+
+.pcoded-navbar .pcoded-inner-navbar > li > a,
+.nav-sidebar .nav-link {
+    color: #cbd5e1 !important;
+    border-radius: 8px;
+    margin: 2px 10px;
+    padding: 10px 14px;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.pcoded-navbar .pcoded-inner-navbar > li > a:hover,
+.nav-sidebar .nav-link:hover {
+    background-color: var(--ut-sidebar-hover) !important;
+    color: #ffffff !important;
+}
+
+.pcoded-navbar .pcoded-inner-navbar > li.active > a,
+.nav-sidebar .nav-link.active {
+    background: linear-gradient(90deg, rgba(250, 204, 21, 0.16) 0%, rgba(250, 204, 21, 0.05) 100%) !important;
+    color: var(--ut-yellow) !important;
+    border-left: 4px solid var(--ut-yellow) !important;
+    font-weight: 700 !important;
+}
+
+.pcoded-navbar .pcoded-inner-navbar > li.active > a i,
+.nav-sidebar .nav-link.active i {
+    color: var(--ut-yellow) !important;
+}
+
+.pcoded-menu-caption label,
+.nav-header {
+    color: #94a3b8 !important;
+    font-size: 0.72rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 700;
+}
+
+/* --- ROLE-BASED AVATAR BADGES --- */
+.ut-user-profile-box {
+    padding: 16px 14px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+}
+
+.ut-avatar-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 8px;
+}
+
+.ut-avatar-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+    border: 2.5px solid var(--ut-yellow);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.ut-avatar-ut-pin {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #111827;
+    border: 1.5px solid #ffffff;
+    padding: 1px;
+}
+
+.role-badge-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.role-toolkeeper { background: #1e3a5f; color: #facc15; border: 1px solid #facc15; }
+.role-leader     { background: #fef08a; color: #854d0e; }
+.role-mechanic   { background: #fee2e2; color: #991b1b; }
+.role-admin      { background: #dcfce7; color: #166534; }
+.role-supervisor { background: #e0e7ff; color: #1e40af; }
+
+/* --- CARDS & KPI WIDGETS --- */
+.card {
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06) !important;
+    background-color: var(--ut-card-bg);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card:hover {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.09) !important;
+}
+
+.kpi-card-navy {
+    background: linear-gradient(135deg, #0f2537 0%, #1e3a5f 100%) !important;
+    color: #ffffff !important;
+}
+
+.kpi-card-amber {
+    background: linear-gradient(135deg, #fde68a 0%, #fcd34d 100%) !important;
+    color: #1e293b !important;
+}
+
+.kpi-card-danger-soft {
+    background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%) !important;
+    border-left: 5px solid #dc2626 !important;
+    color: #1e293b !important;
+}
+
+.kpi-card-teal {
+    background: linear-gradient(135deg, #1b5e54 0%, #2a7b6f 100%) !important;
+    color: #ffffff !important;
+}
+
+.kpi-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+/* --- DARK NAVY TABLE HEADERS --- */
+.table thead.thead-ut th,
+.table thead.thead-dark th {
+    background-color: var(--ut-navy) !important;
+    color: #ffffff !important;
+    border-color: #1e3a5f !important;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 14px;
+    vertical-align: middle;
+}
+
+.table tbody td {
+    vertical-align: middle !important;
+    padding: 11px 14px;
+    border-color: var(--ut-border);
+}
+
+/* --- BADGE BAB BARU --- */
+.badge-bab-baru {
+    background-color: #ef4444;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    text-transform: uppercase;
+}
+
+/* --- FILTER PILLS IN HERO --- */
+.ut-filter-select {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 8px !important;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+}
+
+.ut-filter-select option {
+    background-color: var(--ut-navy);
+    color: #ffffff;
+}

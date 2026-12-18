@@ -13,9 +13,26 @@
     <link rel="stylesheet" href="<?= base_url('assets/plugins/select2/css/select2.min.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/plugins/daterangepicker/daterangepicker.css') ?>">
+
+    <!-- [STEP 2] Tema United Tractors & Chart.js -->
+    <link rel="stylesheet" href="<?= base_url('assets/dist/css/ut_modern_theme.css?v=' . time()) ?>">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     
     <style>
         .fixed-button, .buy-pro, a[href*="envato.market"] { display: none !important; }
+        .ut-navbar-logo-wrap {
+            background-color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+        }
+        .ut-navbar-logo-wrap img {
+            height: 26px;
+            width: auto;
+            display: block;
+        }
     </style>
     <style>
         body.able-dark-mode { background-color: #232a3b; color: #d1d5db; }
